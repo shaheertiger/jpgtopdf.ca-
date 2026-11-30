@@ -94,7 +94,7 @@ const LINKS = {
     ['/fr/blog/photo-en-pdf-iphone/', 'Photo en PDF sur iPhone'],
     ['/fr/blog/photo-en-pdf-pc-windows/', 'Photo en PDF sur PC'],
     ['/fr/blog/scanner-document-pdf-telephone/', 'Scanner un document en PDF avec son téléphone'],
-    ['/fr/blog/regrouper-images-un-seul-pdf/', 'Regrouper plusieurs images en un seul PDF'],
+    ['/fr/blog/regrouper-images-un-seul-pdf/', 'Fusionner plusieurs JPG ou images en un seul PDF'],
     ['/fr/blog/png-en-pdf/', 'Convertir un PNG en PDF sans perte'],
     ['/fr/blog/reduire-taille-pdf-photo/', 'Réduire la taille d’un PDF de photos'],
     ['/fr/blog/envoyer-photo-en-pdf/', 'Envoyer une photo en PDF'],

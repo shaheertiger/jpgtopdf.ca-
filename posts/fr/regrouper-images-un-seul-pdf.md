@@ -1,7 +1,7 @@
 ---
-title: Comment regrouper plusieurs images en un seul PDF gratuitement
-h1: Comment regrouper plusieurs images en un seul fichier PDF
-description: Regroupez plusieurs photos JPG ou PNG dans un seul PDF, dans l’ordre de votre choix, gratuitement et sans téléverser. Méthodes PC, Mac, iPhone et Android.
+title: Fusionner des JPG ou images en un seul PDF gratuitement
+h1: Comment fusionner ou regrouper plusieurs images en un seul PDF
+description: Fusionnez ou regroupez plusieurs photos JPG ou PNG dans un seul PDF, dans l’ordre de votre choix, gratuitement et sans téléverser. PC, Mac, iPhone et Android.
 date: 2026-11-11
 pair: combine-jpg-into-one-pdf
 related: ["photo-en-pdf", "envoyer-photo-en-pdf", "png-en-pdf", "photo-en-pdf-pc-windows"]
