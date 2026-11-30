@@ -1,7 +1,7 @@
 ---
 title: Scanner un document en PDF avec son téléphone (Android et iPhone)
 h1: Comment scanner un document en PDF avec son téléphone (Android et iPhone)
-description: Scanner en PDF sur Android (Google Drive) ou iPhone (Fichiers, Notes), gratuitement et sans appli. Les bons réglages, la résolution utile et que faire avec de simples photos.
+description: Scanner en PDF sur Android (Google Drive) ou iPhone (Fichiers, Notes), gratuitement et sans appli. Les bons réglages et que faire avec de simples photos.
 date: 2026-11-11
 updated: 2026-11-25
 pair: scan-document-to-pdf-phone

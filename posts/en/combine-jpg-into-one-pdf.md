@@ -1,7 +1,7 @@
 ---
-title: How to Combine Images, Photos or JPGs Into One PDF (Free)
-h1: How to Combine Images, Photos or JPGs Into One PDF
-description: Combine multiple images, photos or JPGs into one PDF in the order you want, free and without uploading. Converter on the page, plus the built-in way on each device.
+title: Merge JPG to PDF: Combine Images Into One PDF Free
+h1: How to Merge JPG Files and Images Into One PDF
+description: Merge JPG files, photos or images into one PDF in the order you want, free and without uploading. Converter on the page, plus the built-in way on each device.
 date: 2026-11-11
 updated: 2026-11-25
 pair: regrouper-images-un-seul-pdf

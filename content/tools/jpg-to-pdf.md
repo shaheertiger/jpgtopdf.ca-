@@ -1,7 +1,7 @@
 ---
-title: JPG to PDF — Convert JPG, PNG or Photos to PDF Free
-description: JPG to PDF in your browser: convert JPG, JPEG, PNG and iPhone photos to one PDF, at original quality, on A4, Letter or photo-size pages. No upload, no sign-up.
-h1: JPG to PDF — Convert JPG, PNG and Photos to PDF Free
+title: Convert JPG to PDF Free — Image to PDF Converter Online
+description: Free JPG to PDF converter: convert JPG, JPEG, PNG and photos to PDF online, or merge many images into one PDF. Original quality, no upload, no sign-up.
+h1: JPG to PDF Converter — Convert Images to PDF Free
 lead: Drop your pictures, put them in order, download one PDF. Nothing leaves your device.
 dateModified: 2026-11-25
 related: ["heic-to-pdf", "scan-to-pdf", "compress-image"]
@@ -80,9 +80,9 @@ Sharpness on paper is the photo's pixels divided by the page's inches. Here is w
 
 Print shops ask for 300 dpi; 150–200 dpi is plenty for a document read on screen or printed at the office. A 10 mm margin raises these numbers by 8–11%.
 
-## How do I combine several JPGs or photos into one PDF?
+## How do I merge several JPGs or photos into one PDF?
 
-Select all the images at once (Ctrl or Cmd-click on a computer, or pick several in your phone's photo picker), or add them in batches: new images are added to the end of the list. Every image becomes its own page in a single PDF. The guide [combine JPGs into one PDF](/blog/combine-jpg-into-one-pdf/) covers the same job with built-in apps on each device.
+Select all the images at once (Ctrl or Cmd-click on a computer, or pick several in your phone's photo picker), or add them in batches: new images are added to the end of the list. Every image becomes its own page in a single PDF. The guide [merge JPG files into one PDF](/blog/combine-jpg-into-one-pdf/) covers the same job with built-in apps on each device.
 
 If some pages are already PDFs, make the image PDF here first, then join the files with [Merge PDF on pdfcompact.com](https://pdfcompact.com/merge-pdf), our sister site.
 
@@ -147,7 +147,7 @@ There is no set number; your device's memory is the limit. A laptop handles doze
 
 Use Fit to image for sharing on screen, since each page matches the photo. Use A4 (most of the world) or Letter (US and Canada) when the PDF will be printed or a form asks for a standard page.
 
-### Can I turn a photo or picture on my phone into a PDF?
+### Can I convert any image, photo or picture to PDF on my phone?
 
 Yes. The converter runs in Safari, Chrome and other current mobile browsers: tap the box, pick the photos or pictures from your library (iPhone HEIC photos included), and download the PDF. Step by step: [photo to PDF](/blog/photo-to-pdf/), [iPhone](/blog/jpg-to-pdf-iphone/) and [Android](/blog/jpg-to-pdf-android/).
 

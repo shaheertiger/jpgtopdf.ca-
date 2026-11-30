@@ -1,7 +1,7 @@
 ---
 title: How to Convert PNG to PDF Without Losing Quality (Free)
 h1: How to Convert PNG to PDF Without Losing Quality
-description: Convert PNG to PDF free, pixel for pixel: the PNG is stored losslessly and keeps its transparency. Measured file sizes, print dpi, and the one setting that blurs it.
+description: Convert PNG to PDF free, pixel for pixel: the PNG is stored losslessly and keeps its transparency. Measured sizes, print dpi, and the one setting that blurs it.
 date: 2026-11-11
 updated: 2026-11-25
 pair: png-en-pdf

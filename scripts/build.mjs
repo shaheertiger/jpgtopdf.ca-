@@ -62,8 +62,10 @@ const T = {
 };
 
 const ADSENSE = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2963693328827195" crossorigin="anonymous"></script>';
-const ICON = `<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial'>PDF</text></svg>">`;
-const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'JPGtoPDF.ca', url: `${SITE}/`, logo: `${SITE}/og-image.png`, email: 'contact@jpgtopdf.ca', parentOrganization: { '@type': 'Organization', name: 'pdfcanada.ca', url: 'https://www.pdfcanada.ca/' } };
+const ICON = `<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">`;
+const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'JPGtoPDF.ca', url: `${SITE}/`, logo: `${SITE}/icon-512.png`, email: 'contact@jpgtopdf.ca', parentOrganization: { '@type': 'Organization', name: 'pdfcanada.ca', url: 'https://www.pdfcanada.ca/' } };
 
 // Sitewide link box: the image-to-PDF pages, each linked with the wording people search
 // (queries from Search Console, Nov 2026). One anchor per page; the current page is left out.
@@ -71,7 +73,7 @@ const LINKS = {
   en: { title: 'Images to PDF: more ways', links: [
     ['/', 'JPG to PDF converter'],
     ['/blog/png-to-pdf/', 'Convert PNG to PDF without losing quality'],
-    ['/blog/combine-jpg-into-one-pdf/', 'Combine images into one PDF'],
+    ['/blog/combine-jpg-into-one-pdf/', 'Merge JPG files into one PDF'],
     ['/blog/photo-to-pdf/', 'Convert a photo to PDF'],
     ['/heic-to-pdf/', 'HEIC to PDF'],
     ['/tiff-to-pdf/', 'Tagged image file format (TIFF) to PDF'],
@@ -128,6 +130,7 @@ function shell(lang, { title, description, canonical, alternates = [], schema, b
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<meta http-equiv="content-language" content="${L.htmlLang}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="light dark">
@@ -310,9 +313,9 @@ for (const f of fs.readdirSync(path.join(ROOT, 'content/pages')).filter((f) => f
 
 // ---------- guides (posts/<lang>/*.md) ----------
 const G = {
-  en: { blog: '/blog/', home: '/', homeName: 'JPG to PDF', blogName: 'Guides', blogTitle: 'JPG to PDF Guides: Photos, Scans and Screenshots to PDF | JPGtoPDF.ca', blogDesc: 'Step-by-step guides to turn photos, screenshots, scans and PNG files into PDF on iPhone, Android, Windows and Mac, plus file-size and quality fixes.', blogH1: 'JPG to PDF Guides', blogLead: 'Short, tested guides for turning pictures into PDF on every device, and fixing the file when a form rejects it.', toc: 'On this page', updated: 'Updated', by: 'By the JPGtoPDF.ca team', minutes: (n) => `${n} min read`, ctaTitle: 'Convert your images now', ctaText: 'Free, no sign-up, and nothing is uploaded: the PDF is made in your browser.', ctaBtn: 'Open the JPG to PDF converter', related: 'Related guides', other: 'Lire en français' },
-  es: { blog: '/es/blog/', home: '/es/jpg-a-pdf/', homeName: 'JPG a PDF', blogName: 'Guías', blogTitle: 'Guías JPG a PDF: fotos, escaneos y capturas a PDF | JPGtoPDF.ca', blogDesc: 'Guías paso a paso para convertir fotos, documentos escaneados e imágenes JPG en PDF en iPhone, Android y la computadora, y para juntar varias en un solo archivo.', blogH1: 'Guías JPG a PDF', blogLead: 'Guías cortas y probadas para convertir tus imágenes en PDF en cada dispositivo.', toc: 'En esta página', updated: 'Actualizado el', by: 'Por el equipo de JPGtoPDF.ca', minutes: (n) => `${n} min de lectura`, ctaTitle: 'Convierte tus imágenes ahora', ctaText: 'Gratis, sin registro y sin subir nada: el PDF se crea en tu navegador.', ctaBtn: 'Abrir el conversor JPG a PDF', related: 'Guías relacionadas' },
-  fr: { blog: '/fr/blog/', home: '/fr/', homeName: 'JPG en PDF', blogName: 'Guides', blogTitle: 'Guides JPG en PDF : photos, scans et captures en PDF | JPGtoPDF.ca', blogDesc: 'Guides pas à pas pour transformer une photo, une capture d’écran, un scan ou un PNG en PDF sur iPhone, Android et PC, et pour envoyer le fichier.', blogH1: 'Guides JPG en PDF', blogLead: 'Des guides courts et testés pour transformer vos images en PDF sur chaque appareil.', toc: 'Sur cette page', updated: 'Mis à jour le', by: 'Par l’équipe JPGtoPDF.ca', minutes: (n) => `${n} min de lecture`, ctaTitle: 'Convertissez vos images maintenant', ctaText: 'Gratuit, sans compte, et rien n’est téléversé : le PDF est créé dans votre navigateur.', ctaBtn: 'Ouvrir le convertisseur JPG en PDF', related: 'Guides liés', other: 'Read in English' },
+  en: { blog: '/blog/', home: '/', homeName: 'JPG to PDF', blogName: 'Guides', blogTitle: 'JPG to PDF Guides: Photos, Scans and Screenshots to PDF', blogDesc: 'Step-by-step guides to turn photos, screenshots, scans and PNG files into PDF on iPhone, Android, Windows and Mac, plus file-size and quality fixes.', blogH1: 'JPG to PDF Guides', blogLead: 'Short, tested guides for turning pictures into PDF on every device, and fixing the file when a form rejects it.', toc: 'On this page', updated: 'Updated', by: 'By the JPGtoPDF.ca team', minutes: (n) => `${n} min read`, ctaTitle: 'Convert your images now', ctaText: 'Free, no sign-up, and nothing is uploaded: the PDF is made in your browser.', ctaBtn: 'Open the JPG to PDF converter', related: 'Related guides', other: 'Lire en français' },
+  es: { blog: '/es/blog/', home: '/es/jpg-a-pdf/', homeName: 'JPG a PDF', blogName: 'Guías', blogTitle: 'Guías JPG a PDF: fotos, escaneos y capturas a PDF', blogDesc: 'Guías paso a paso para convertir fotos, escaneos e imágenes JPG en PDF en iPhone, Android y la computadora, y para juntar varias en un solo archivo.', blogH1: 'Guías JPG a PDF', blogLead: 'Guías cortas y probadas para convertir tus imágenes en PDF en cada dispositivo.', toc: 'En esta página', updated: 'Actualizado el', by: 'Por el equipo de JPGtoPDF.ca', minutes: (n) => `${n} min de lectura`, ctaTitle: 'Convierte tus imágenes ahora', ctaText: 'Gratis, sin registro y sin subir nada: el PDF se crea en tu navegador.', ctaBtn: 'Abrir el conversor JPG a PDF', related: 'Guías relacionadas' },
+  fr: { blog: '/fr/blog/', home: '/fr/', homeName: 'JPG en PDF', blogName: 'Guides', blogTitle: 'Guides JPG en PDF : photos, scans et captures en PDF', blogDesc: 'Guides pas à pas pour transformer une photo, une capture d’écran, un scan ou un PNG en PDF sur iPhone, Android et PC, et pour envoyer le fichier.', blogH1: 'Guides JPG en PDF', blogLead: 'Des guides courts et testés pour transformer vos images en PDF sur chaque appareil.', toc: 'Sur cette page', updated: 'Mis à jour le', by: 'Par l’équipe JPGtoPDF.ca', minutes: (n) => `${n} min de lecture`, ctaTitle: 'Convertissez vos images maintenant', ctaText: 'Gratuit, sans compte, et rien n’est téléversé : le PDF est créé dans votre navigateur.', ctaBtn: 'Ouvrir le convertisseur JPG en PDF', related: 'Guides liés', other: 'Read in English' },
 };
 const ghtml = (lang) => ({ fr: 'fr-CA', es: 'es' })[lang] || 'en-CA';
 const HL = { en: 'en-ca', fr: 'fr-ca', es: 'es' };
@@ -341,7 +344,7 @@ for (const lang of BLOG_LANGS) {
   }
 }
 const LEGACY = [
-  { path: '/blog/how-to-convert-jpg-to-pdf.html', h1: 'How to Convert JPG to PDF Online in Canada', description: 'The full step-by-step guide to turning JPG and JPEG files into one PDF, free and private.' },
+  { path: '/blog/how-to-convert-jpg-to-pdf.html', h1: 'How to Convert JPG or JPEG to PDF Online', description: 'The full step-by-step guide to turning JPG and JPEG files into one PDF, free and private.' },
 ];
 const postBy = (lang, slug) => posts.find((p) => p.lang === lang && p.slug === slug);
 for (const p of posts) {
@@ -372,7 +375,7 @@ for (const p of posts) {
     { '@type': 'BreadcrumbList', itemListElement: [[L.homeName, `${SITE}${L.home}`], [L.blogName, `${SITE}${L.blog}`], [p.h1, p.url]].map(([name, item], k) => ({ '@type': 'ListItem', position: k + 1, name, item })) },
     ORG,
   ] };
-  const title = (p.title + ' | JPGtoPDF.ca').length <= 70 ? p.title + ' | JPGtoPDF.ca' : p.title;
+  const title = (p.title + ' | JPGtoPDF.ca').length <= 60 ? p.title + ' | JPGtoPDF.ca' : p.title;
   write(p.path.endsWith('.html') ? p.path : `${p.path}index.html`, shell(p.lang, { title, description: p.description, canonical: p.url, alternates, schema, body, ogType: 'article', ads: true, scripts: tool ? `<script type="module" src="/assets/js/tools/${tool.slug}.js"></script>\n` : '' }));
   built.push({ url: p.url, lastmod: p.modified, priority: '0.6', alts: alternates.filter(([h]) => h !== 'x-default') });
 }

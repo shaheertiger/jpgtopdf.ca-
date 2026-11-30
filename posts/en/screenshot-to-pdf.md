@@ -1,5 +1,5 @@
 ---
-title: How to Turn a Screenshot Into a PDF on iPhone, Android, Windows, Mac
+title: Screenshot to PDF: How to Convert on iPhone, Android, PC, Mac
 h1: How to Turn a Screenshot Into a PDF (Every Device)
 description: Turn a screenshot into a PDF in seconds, or save a full web page as a PDF on iPhone with Full Page. Steps for iPhone, Android, Windows and Mac.
 date: 2026-11-11

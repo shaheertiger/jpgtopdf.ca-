@@ -1,7 +1,7 @@
 ---
 title: Best Free JPG to PDF Converter (2026): How to Pick One
 h1: Best Free JPG to PDF Converter: What to Check Before You Use One
-description: How to pick a free JPG to PDF converter: no upload, no watermark, original quality, many photos in one PDF. Online vs freeware vs built-in, with a 2-minute test.
+description: How to pick a free JPG to PDF converter: no upload, no watermark, original quality, many photos in one PDF. Online vs freeware vs built-in, plus a 2-min test.
 date: 2026-11-19
 updated: 2026-11-25
 path: /blog/best-free-jpg-to-pdf-converter.html
