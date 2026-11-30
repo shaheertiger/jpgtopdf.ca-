@@ -163,6 +163,8 @@ th{background:var(--soft)}
 .post-list{list-style:none;padding:0;margin:0}
 .post-list li{border-bottom:2px solid var(--soft);padding:14px 0}
 .post-list p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.eyebrow{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.hub-h{margin:28px 0 4px;font-size:22px}
 .home-guides{columns:2;column-gap:24px}
 @media (max-width:560px){.home-guides{columns:1}}
 

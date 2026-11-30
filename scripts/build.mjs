@@ -344,9 +344,54 @@ for (const lang of BLOG_LANGS) {
   }
 }
 const LEGACY = [
-  { path: '/blog/how-to-convert-jpg-to-pdf.html', h1: 'How to Convert JPG or JPEG to PDF Online', description: 'The full step-by-step guide to turning JPG and JPEG files into one PDF, free and private.' },
+  { slug: 'how-to-convert-jpg-to-pdf', path: '/blog/how-to-convert-jpg-to-pdf.html', h1: 'How to Convert JPG or JPEG to PDF Online', description: 'The full step-by-step guide to turning JPG and JPEG files into one PDF, free and private.' },
 ];
 const postBy = (lang, slug) => posts.find((p) => p.lang === lang && p.slug === slug);
+// Topic clusters: the guide hubs are grouped by these, each related-guide card carries its
+// cluster as a label, and a guide with fewer than 3 related guides is topped up from its cluster.
+const CLUSTERS = {
+  en: [
+    ['By device', ['jpg-to-pdf-iphone', 'jpg-to-pdf-android', 'jpg-to-pdf-windows', 'jpg-to-pdf-mac', 'scan-document-to-pdf-phone']],
+    ['By picture type', ['how-to-convert-jpg-to-pdf', 'photo-to-pdf', 'png-to-pdf', 'screenshot-to-pdf', 'combine-jpg-into-one-pdf']],
+    ['Size, quality and uploads', ['jpg-to-pdf-file-size', 'jpg-to-pdf-without-losing-quality', 'ircc-documents-pdf', 'best-free-jpg-to-pdf-converter']],
+  ],
+  fr: [
+    ['Par appareil', ['photo-en-pdf-iphone', 'photo-en-pdf-android', 'photo-en-pdf-pc-windows', 'scanner-document-pdf-telephone']],
+    ['Par type d’image', ['photo-en-pdf', 'png-en-pdf', 'regrouper-images-un-seul-pdf', 'envoyer-photo-en-pdf']],
+    ['Taille et envoi', ['reduire-taille-pdf-photo', 'documents-ircc-pdf']],
+  ],
+  es: [
+    ['Por dispositivo', ['jpg-a-pdf-iphone', 'jpg-a-pdf-android', 'escanear-documento-pdf-celular']],
+    ['Por tipo de imagen', ['foto-a-pdf', 'unir-imagenes-en-un-pdf']],
+  ],
+};
+const OTHER = { en: 'More guides', fr: 'Autres guides', es: 'Más guías' };
+const clusterOf = (lang, slug) => (CLUSTERS[lang].find(([, s]) => s.includes(slug)) || [OTHER[lang]])[0];
+// Jump links from every guide into sections of the converter (pillar) page, with varied,
+// descriptive anchors. Each guide gets 3, rotated so the anchors differ from page to page.
+const DEEP = {
+  en: { title: 'On the JPG to PDF converter page', links: [
+    ['/#how-do-i-merge-several-jpgs-or-photos-into-one-pdf', 'Merge several JPGs or photos in the converter'],
+    ['/#which-quality-setting-should-i-choose', 'JPG to PDF quality settings: Original, Balanced or Small'],
+    ['/#what-page-size-is-the-pdf', 'PDF page size for photos: A4, Letter or fit to image'],
+    ['/#why-is-my-pdf-so-big-and-how-do-i-make-it-smaller', 'Why a PDF of photos is big, and how to make it smaller'],
+    ['/#does-converting-jpg-to-pdf-lose-quality', 'Does converting JPG to PDF lose quality?'],
+  ] },
+  fr: { title: 'Sur la page du convertisseur JPG en PDF', links: [
+    ['/fr/#plusieurs-images', 'Fusionner plusieurs JPG en un seul PDF'],
+    ['/fr/#qualite', 'Convertir JPG en PDF sans perte de qualité'],
+    ['/fr/#format', 'Format de page du PDF : A4, Letter ou taille de l’image'],
+    ['/fr/#taille', 'PDF trop lourd : comment réduire la taille'],
+    ['/fr/#jpeg-ou-jpg', 'JPEG en PDF ou JPG en PDF : quelle différence ?'],
+  ] },
+  es: { title: 'En la página del conversor JPG a PDF', links: [
+    ['/es/jpg-a-pdf/#como-junto-varias-imagenes-en-un-solo-pdf', 'Unir varias imágenes JPG en un solo PDF'],
+    ['/es/jpg-a-pdf/#que-calidad-elijo', 'Qué calidad elegir al convertir JPG a PDF'],
+    ['/es/jpg-a-pdf/#de-jpg-a-pdf-se-pierde-calidad', '¿De JPG a PDF se pierde calidad?'],
+    ['/es/jpg-a-pdf/#es-lo-mismo-convertir-jpeg-a-pdf-que-jpg-a-pdf', 'Convertir JPEG a PDF o JPG a PDF: ¿es lo mismo?'],
+  ] },
+};
+const relCard = (lang, r) => `<li><span class="eyebrow">${esc(clusterOf(lang, r.slug))}</span><a href="${r.path}"><strong>${esc(r.h1)}</strong></a><p>${esc(r.description)}</p></li>`;
 for (const p of posts) {
   const L = G[p.lang];
   // Translations are grouped by the English slug: non-English posts name it in `pair`.
@@ -356,6 +401,10 @@ for (const p of posts) {
   const enPost = group.find((q) => q.lang === 'en');
   const alternates = others.length ? [...group.map((q) => [HL[q.lang], q.url]), ['x-default', (enPost || p).url]] : [];
   const related = (p.related || []).map((s) => postBy(p.lang, s)).filter(Boolean);
+  for (const q of posts) if (related.length < 3 && q.lang === p.lang && q !== p && !related.includes(q) && clusterOf(q.lang, q.slug) === clusterOf(p.lang, p.slug)) related.push(q);
+  const sameLang = posts.filter((q) => q.lang === p.lang);
+  const D = DEEP[p.lang], k0 = sameLang.indexOf(p);
+  const deep = [0, 1, 2].map((i) => D.links[(k0 + i) % D.links.length]);
   const minutes = Math.max(2, Math.round(p.words / 230));
   // `tool: <registry slug>` in front matter puts that working converter right under the quick answer.
   const tool = p.tool && bySlug[p.tool];
@@ -367,7 +416,8 @@ for (const p of posts) {
   <h1>${esc(p.h1)}</h1>
   <p class="meta">${L.by} · ${L.updated} <time datetime="${p.modified}">${p.modified}</time> · ${L.minutes(minutes)}${others.map((q) => ` · <a href="${q.path}" hreflang="${HL[q.lang]}" lang="${q.lang}">${LANG_NAME[q.lang]}</a>`).join('')}</p>
   ${p.html.replace('%%CTA%%', cta).replace('%%CARD%%', card(p.card)).replace(/<h2 (?!id="(quick-answer|reponse-rapide|respuesta-rapida)")/, `<nav class="toc" aria-label="${L.toc}"><strong>${L.toc}</strong><ol>${p.heads.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ol></nav>\n<h2 `).replace('%%TOOL%%', embed)}
-  ${related.length ? `<section class="related"><h2>${L.related}</h2><ul class="list">${related.map((r) => `<li><a href="${r.path}">${esc(r.h1)}</a></li>`).join('')}</ul></section>` : ''}
+  ${related.length ? `<section class="related"><h2>${L.related}</h2><ul class="post-list rel-cards">${related.map((r) => relCard(p.lang, r)).join('')}</ul></section>` : ''}
+  <section class="related deep-links"><h2>${esc(D.title)}</h2><ul class="list">${deep.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></section>
 </article>`;
   const schema = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', headline: p.h1, description: p.description, inLanguage: ghtml(p.lang), datePublished: p.date, dateModified: p.modified, mainEntityOfPage: p.url, image: `${SITE}/og-image.png`, author: { '@type': 'Organization', name: 'JPGtoPDF.ca', url: `${SITE}/about.html` }, publisher: { '@id': ORG['@id'] } },
@@ -384,7 +434,7 @@ for (const lang of BLOG_LANGS) {
   const list = [...posts.filter((p) => p.lang === lang), ...(lang === 'en' ? LEGACY.map((l) => ({ ...l, url: SITE + l.path })) : [])];
   const url = `${SITE}${L.blog}`;
   const body = `<section class="hero wrap"><h1>${L.blogH1}</h1><p class="lead">${L.blogLead}</p></section>
-<section class="content wrap"><ul class="post-list">${list.map((p) => `<li><a href="${p.path}"><strong>${esc(p.h1)}</strong></a><p>${esc(p.description)}</p></li>`).join('')}</ul></section>`;
+<section class="content wrap">${[...CLUSTERS[lang].map(([n]) => n), OTHER[lang]].map((n) => [n, list.filter((p) => clusterOf(lang, p.slug) === n)]).filter(([, l]) => l.length).map(([n, l]) => `<h2 class="hub-h">${esc(n)}</h2><ul class="post-list">${l.map((p) => `<li><a href="${p.path}"><strong>${esc(p.h1)}</strong></a><p>${esc(p.description)}</p></li>`).join('')}</ul>`).join('\n')}</section>`;
   const schema = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.blogH1, url, inLanguage: ghtml(lang), hasPart: list.map((p) => ({ '@type': 'Article', headline: p.h1, url: p.url })) };
   write(`${L.blog}index.html`, shell(lang, { title: L.blogTitle, description: L.blogDesc, canonical: url, alternates: [...blogAlts, ['x-default', `${SITE}/blog/`]], schema, body, ads: true }));
   const last = posts.filter((p) => p.lang === lang).map((p) => p.modified).sort().at(-1);
