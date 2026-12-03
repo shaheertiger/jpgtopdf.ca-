@@ -28,6 +28,7 @@ that isn't part of the images-to-PDF job; send it to pdfcompact instead.
 node scripts/check-content.mjs   # lint tool pages (template, lengths, banned claims, links)
 node scripts/build.mjs           # lint, then build every page, sitemap.xml and llms.txt
 node scripts/indexnow.mjs        # after deploy: ping IndexNow (host www.jpgtopdf.ca) with URLs changed today
+node scripts/indexnow.mjs --since <sha>   # ...plus URLs removed since <sha> (dropped from sitemap, new redirects)
 ```
 
 ## Adding a tool
